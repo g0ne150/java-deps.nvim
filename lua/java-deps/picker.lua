@@ -301,4 +301,20 @@ function M.close()
   end
 end
 
+-- The function to show the dependency view.
+-- 显示依赖视图的函数。
+function M.toggle()
+  if _picker and not _picker.closed then
+    _picker:close()
+  else
+    jdtls.get_projects(function(projects)
+      if projects and #projects > 0 then
+        M.show(projects)
+      else
+        vim.notify("No Java projects found in this workspace.", vim.log.levels.WARN)
+      end
+    end)
+  end
+end
+
 return M
